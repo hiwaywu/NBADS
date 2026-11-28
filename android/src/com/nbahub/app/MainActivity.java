@@ -135,12 +135,14 @@ public class MainActivity extends Activity {
 
     private View fullView;
     private WebChromeClient.CustomViewCallback fullCallback;
+    private boolean inFullscreen = false;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        styleSystemBars();
 
         hub = new LocalHub(this);
         try {
@@ -153,10 +155,10 @@ public class MainActivity extends Activity {
         Log.i(TAG, "local hub at " + home);
 
         root = new FrameLayout(this);
-        root.setBackgroundColor(Color.BLACK);
+        root.setBackgroundColor(Color.parseColor("#070a0f"));
 
         web = new WebView(this);
-        web.setBackgroundColor(Color.BLACK);
+        web.setBackgroundColor(Color.parseColor("#070a0f"));
 
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -187,6 +189,7 @@ public class MainActivity extends Activity {
                 if (fullView != null) { cb.onCustomViewHidden(); return; }
                 fullView = view;
                 fullCallback = cb;
+                inFullscreen = true;
                 root.addView(fullView, new FrameLayout.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
                 web.setVisibility(View.GONE);
@@ -411,7 +414,6 @@ public class MainActivity extends Activity {
         root.addView(chromeChip, cclp);
 
         setContentView(root);
-        goFullscreen();
         openFromIntent(getIntent());
     }
 
@@ -899,10 +901,11 @@ public class MainActivity extends Activity {
             });
         }
 
-                @JavascriptInterface
+        @JavascriptInterface
         public void setFullscreen(final boolean on) {
             runOnUiThread(new Runnable() {
                 public void run() {
+                    inFullscreen = on;
                     if (on) {
                         // a phone held normally is portrait, and a 16:9 picture in a
                         // portrait window is a stamp. Fullscreen means landscape here.
@@ -989,12 +992,14 @@ public class MainActivity extends Activity {
         if (fullView == null) return;
         root.removeView(fullView);
         fullView = null;
+        inFullscreen = false;
         web.setVisibility(View.VISIBLE);
         WebChromeClient.CustomViewCallback cb = fullCallback;
         fullCallback = null;
         if (cb != null) cb.onCustomViewHidden();
+        setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
         updateChip();
-        goFullscreen();
+        leaveFullscreen();
     }
 
     // ------------------------------------------------------------- browser
@@ -1062,6 +1067,16 @@ public class MainActivity extends Activity {
 
     // -------------------------------------------------------------- window
 
+    @SuppressWarnings("deprecation")
+    private void styleSystemBars() {
+        int dark = Color.parseColor("#070a0f");
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            getWindow().addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
+            getWindow().setStatusBarColor(dark);
+            getWindow().setNavigationBarColor(dark);
+        }
+    }
+
     /** Real fullscreen: on a Fold the taskbar otherwise eats the bottom strip. */
     @SuppressWarnings("deprecation")
     private void goFullscreen() {
@@ -1094,7 +1109,7 @@ public class MainActivity extends Activity {
                         | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
     }
 
-        @SuppressWarnings("deprecation")
+    @SuppressWarnings("deprecation")
     private void leaveFullscreen() {
         getWindow().clearFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN
                 | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS
@@ -1107,11 +1122,13 @@ public class MainActivity extends Activity {
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_VISIBLE);
         if (root != null) root.setFitsSystemWindows(true);
         if (web != null) web.setFitsSystemWindows(true);
+        styleSystemBars();
     }
-@Override
+
+    @Override
     public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);
-        if (hasFocus) goFullscreen();
+        if (hasFocus && (inFullscreen || fullView != null)) goFullscreen();
     }
 
     @Override
