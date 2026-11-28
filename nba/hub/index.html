@@ -49,43 +49,14 @@
     border-right:1px solid var(--line);
     display:flex;flex-direction:column;
   }
-  #brand{
-    padding:14px 16px 12px;
-    display:flex;align-items:center;gap:10px;
-    font-weight:700;letter-spacing:-.2px;font-size:16px;color:var(--txt);
-    user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
-    border-bottom:1px solid var(--line);
+  #brand{display:none !important}
+
+  /* sleek compact date navigator */
+  #datebar{
+    display:flex;align-items:center;gap:8px;
+    padding:9px 12px;border-bottom:1px solid var(--line);
     background:linear-gradient(180deg,rgba(255,255,255,.02),transparent);
   }
-  #brand .mark{
-    width:26px;height:26px;border-radius:8px;flex:none;
-    background:linear-gradient(145deg,#ff8c42,#e8531a);
-    display:flex;align-items:center;justify-content:center;
-    box-shadow:0 2px 10px rgba(255,122,51,.28);
-  }
-  #brand .mark svg{width:15px;height:15px;display:block}
-  #brand .dot{display:none}
-  #brand .titleText{letter-spacing:-.25px}
-  #brand small{
-    margin-left:auto;color:var(--txt-mute);font-weight:600;font-size:11px;
-    font-variant-numeric:tabular-nums;letter-spacing:.3px;
-  }
-  #brand small.hasLive{
-    color:var(--live);background:var(--live-soft);
-    border:1px solid rgba(255,71,87,.28);
-    padding:2px 8px;border-radius:999px;font-size:10.5px;letter-spacing:.5px;
-  }
-  #refreshBtn{
-    width:30px;height:30px;border-radius:8px;flex:none;
-    background:var(--card);border:1px solid var(--line);color:var(--txt-dim);
-    display:flex;align-items:center;justify-content:center;
-    cursor:pointer;font-size:14px;padding:0;transition:background .15s,color .15s,border-color .15s;
-  }
-  #refreshBtn:hover{background:var(--card-hover);color:var(--txt);border-color:var(--line-hi)}
-  #refreshBtn:active{transform:scale(.95)}
-
-  /* date bar */
-  #datebar{display:flex;align-items:center;gap:8px;padding:12px 14px 8px}
   #datebar button{
     background:var(--card);border:1px solid var(--line);color:var(--txt-dim);
     width:34px;height:34px;border-radius:10px;cursor:pointer;
@@ -94,44 +65,19 @@
   }
   #datebar button:hover{color:var(--txt);border-color:var(--line-hi);background:var(--card-hover)}
   #dateLabel{
-    flex:1;text-align:center;font-weight:600;font-size:13.5px;color:var(--txt);
+    flex:1;height:34px;display:flex;align-items:center;justify-content:center;gap:6px;
+    font-weight:600;font-size:13.5px;color:var(--txt);
     background:var(--card);border:1px solid var(--line);border-radius:10px;
-    padding:6px 10px;cursor:pointer;user-select:none;
+    padding:0 10px;cursor:pointer;user-select:none;
     transition:border-color .15s,background .15s;
   }
   #dateLabel:hover{border-color:var(--line-hi);background:var(--card-hover)}
   #dateLabel .sub{
-    display:block;font-weight:600;font-size:10px;color:var(--txt-mute);
-    letter-spacing:.8px;text-transform:uppercase;margin-top:1px;
+    font-weight:500;font-size:12px;color:var(--txt-mute);
+    letter-spacing:.2px;
   }
 
-  /* filter chips (only visible when live games exist) */
-  #filters{display:none;gap:6px;padding:0 14px 8px}
-  #filters.show{display:flex}
-  .fchip{
-    background:var(--card);border:1px solid var(--line);color:var(--txt-dim);
-    border-radius:999px;padding:5px 12px;font-size:11.5px;font-weight:600;
-    cursor:pointer;display:flex;align-items:center;gap:6px;
-    transition:background .15s,color .15s,border-color .15s;
-  }
-  .fchip:hover{color:var(--txt);border-color:var(--line-hi)}
-  .fchip.on{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff}
-  .fchip.live.on{background:var(--live-soft);border-color:rgba(255,71,87,.35);color:#ff7b88}
-  .fchip .ldot{width:6px;height:6px;border-radius:50%;background:var(--live);animation:pulse 1.6s ease-in-out infinite}
-
-  /* search */
-  #searchWrap{position:relative;margin:0 14px 10px}
-  #searchWrap svg{
-    position:absolute;left:11px;top:50%;transform:translateY(-50%);
-    width:14px;height:14px;color:var(--txt-mute);pointer-events:none;
-  }
-  #search{
-    width:100%;padding:8px 12px 8px 32px;background:var(--card);
-    border:1px solid var(--line);border-radius:10px;color:var(--txt);
-    font-size:13px;outline:none;transition:border-color .15s,background .15s;
-  }
-  #search::placeholder{color:var(--txt-mute)}
-  #search:focus{border-color:rgba(255,122,51,.5);background:#141c29}
+  #filters,#searchWrap{display:none !important}
 
   #note{
     display:none;margin:0 14px 10px;padding:8px 11px;border-radius:10px;
@@ -313,35 +259,24 @@
 
   /* ----------------------------------------------------------- player bar */
   #bar{
-    min-height:46px;display:flex;align-items:center;flex-wrap:wrap;gap:8px;
-    padding:8px 14px;background:var(--surface);border-top:1px solid var(--line);
+    min-height:38px;display:flex;align-items:center;gap:8px;
+    padding:6px 12px;background:var(--surface);border-top:1px solid var(--line);
     font-size:12px;color:var(--txt-mute);flex:none;
   }
+  body:not(.playing):not(.iframeMode) #bar{display:none}
   #bar .title{
-    color:var(--txt);font-weight:600;font-size:13px;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42%;
+    color:var(--txt);font-weight:600;font-size:13px;flex:1;min-width:0;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
-  #bar .pill{
-    background:var(--card);border:1px solid var(--line);border-radius:6px;
-    padding:2px 7px;color:var(--txt-dim);white-space:nowrap;font-size:11px;
-    font-variant-numeric:tabular-nums;
-  }
-  #bar .pill.good{color:var(--ok);border-color:rgba(52,211,153,.25);background:var(--ok-soft)}
-  /* Keep debug telemetry pills out of the minimal consumer bar; still updated for diagnostics */
-  #pillBuf,#pillSrc{display:none !important}
-  #bar .right{margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  #bar .pill{display:none !important}
+  #bar .right{margin-left:auto;display:flex;gap:6px;align-items:center;flex:none}
   #bar button{
     background:var(--card);border:1px solid var(--line);color:var(--txt-dim);
     border-radius:8px;padding:5px 10px;font-size:11.5px;font-weight:500;cursor:pointer;
     transition:background .14s,color .14s,border-color .14s;white-space:nowrap;
   }
   #bar button:hover{color:#fff;background:var(--card-hover);border-color:var(--line-hi)}
-  body:not(.playing):not(.iframeMode) #bar #live,
-  body:not(.playing):not(.iframeMode) #bar #snd,
-  body:not(.playing):not(.iframeMode) #bar #low,
-  body:not(.playing):not(.iframeMode) #bar #freezeBtn,
-  body:not(.playing):not(.iframeMode) #bar #fs{display:none}
-  #bar #reload{display:none}
+  #bar #live,#bar #snd,#bar #low,#bar #freezeBtn,#bar #reload{display:none !important}
 
   #toast{
     position:fixed;bottom:56px;left:50%;transform:translateX(-50%) translateY(10px);
@@ -389,21 +324,18 @@
       border-right:0;border-top:1px solid var(--line);
     }
     body.stageoff #side{border-top:0}
-    #brand{padding:13px 16px 11px;font-size:16px}
-    #datebar{padding:10px 14px 8px}
-    #datebar button{width:38px;height:38px;font-size:18px}
-    #dateLabel{padding:7px 8px;font-size:14px}
-    #search{padding:10px 12px 10px 34px;font-size:15px}
+    #datebar{padding:8px 12px}
+    #datebar button{width:36px;height:36px;font-size:18px}
+    #dateLabel{height:36px;font-size:13.5px}
     #list{padding:2px 12px 32px}
     .row{padding:11px 13px;margin-bottom:8px}
     .gcrest,.lgimg,.lgbadge{width:26px;height:26px}
     .gname{font-size:14.5px}
     .gscore{font-size:16.5px}
     .gstatus{width:78px}
-    #bar{min-height:46px;padding:8px 12px;gap:6px}
-    #bar .title{max-width:100%;flex:1 1 100%;font-size:13px}
-    #bar button{padding:7px 11px;font-size:12px}
-    #bar .right{margin-left:0;gap:6px}
+    #bar{min-height:38px;padding:6px 12px;gap:8px;flex-wrap:nowrap}
+    #bar .title{font-size:13px}
+    #bar button{padding:6px 11px;font-size:11.5px}
     #unmute{top:10px;bottom:auto;padding:8px 14px;font-size:12.5px}
     #toast{bottom:20px;top:auto}
   }
@@ -579,7 +511,7 @@ function setSpin(on, text){
 }
 function renderDateLabel(){
   const L = labelFor(curDate);
-  $('#dateLabel').innerHTML = L.head + '<span class="sub">' + L.sub + '</span>';
+  $('#dateLabel').innerHTML = L.head + '<span class="sub">\u00b7 ' + L.sub + '</span>';
 }
 
 // ---- NBA team fallback table (logos + colors even when ESPN metadata is absent)
@@ -1932,8 +1864,14 @@ function shiftDay(n){
 $('#prev').onclick = () => shiftDay(-1);
 $('#next').onclick = () => shiftDay(1);
 $('#dateLabel').onclick = () => {
-  const pick = prompt('date (YYYY-MM-DD)', curDate);
-  if (pick && /^\d{4}-\d{2}-\d{2}$/.test(pick)){ curDate = pick; loadGames(); }
+  const t = todayISO();
+  $('#note').className = '';
+  if (curDate !== t){
+    curDate = t;
+    loadGames();
+  } else {
+    doReload();
+  }
 };
 $('#search').oninput = render;
 
@@ -2130,18 +2068,15 @@ async function diag(){
 $('#diagClose').onclick = () => document.getElementById('diag').classList.remove('show');
 
 let lpTimer = null;
-$('#brand').addEventListener('pointerdown', () => {
+$('#dateLabel').addEventListener('pointerdown', () => {
   clearTimeout(lpTimer); lpTimer = setTimeout(diag, 700);
 });
 ['pointerup','pointercancel','pointerleave'].forEach(ev =>
-  $('#brand').addEventListener(ev, () => clearTimeout(lpTimer)));
+  $('#dateLabel').addEventListener(ev, () => clearTimeout(lpTimer)));
 
 async function boot(){
   curDate = todayISO();
-  try {
-    const saved = localStorage.getItem(DATE_KEY);
-    if (saved && /^\d{4}-\d{2}-\d{2}$/.test(saved)) curDate = saved;
-  } catch(e){}
+  $('#note').className = '';
   try {
     const [ch, dt] = await Promise.all([
       fetch('/api/channels?_=' + Date.now()).then(r => r.json()).catch(() => ({channels: []})),
@@ -2152,24 +2087,6 @@ async function boot(){
     if (dt.season && dt.season.start && dt.season.end) season = dt.season;
   } catch(e){ channels = []; dates = []; }
 
-  let today = { games: [] };
-  try {
-    today = await fetch('/api/games?date=' + curDate + '&_=' + Date.now()).then(r => r.json());
-  } catch(e){}
-
-  // only auto-advance when the user has not picked a date themselves
-  if (!(today.games || []).length && curDate === todayISO()){
-    const next = dates.find(d => d > curDate) || dates[dates.length - 1];
-    const n = $('#note');
-    if (next){
-      curDate = next;
-      n.className = 'show';
-      n.textContent = 'No NBA games listed today. Showing the next slate: ' + labelFor(next).sub + '.';
-    } else {
-      n.className = 'show';
-      n.textContent = 'No NBA games listed right now. NBA TV below is always on.';
-    }
-  }
   await loadGames();
 
   // deep link: /?chan=0 plays the Nth NBA TV channel straight away
